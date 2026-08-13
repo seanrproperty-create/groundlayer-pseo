@@ -744,11 +744,11 @@ ${siteFooter()}`;
 // result page (?postcode=...) is itself a real, crawlable, shareable URL —
 // not a JS-only form. Data honesty: only the flood-risk-area count is
 // genuine per-location data (Environment Agency, live); subsidence/tree/
-// roofing are accurate general UK guidance, never presented as a
+// roofing/knotweed are accurate general UK guidance, never presented as a
 // property-specific score we can't actually back up.
 export function renderPropertyRiskChecker({ result } = {}) {
   const pageTitle = `Property Structural Risk Checker | ${SITE_NAME}`;
-  const description = 'Free UK postcode screening tool covering subsidence, flood, tree-related, and roofing risk factors — a starting point before booking a professional on-site assessment.';
+  const description = 'Free UK postcode screening tool covering subsidence, flood, tree-related, roofing, and Japanese knotweed risk factors — a starting point before booking a professional on-site assessment.';
   const canonical = `${SITE_URL}/tools/property-risk-checker/`;
 
   const schema = {
@@ -803,6 +803,12 @@ export function renderPropertyRiskChecker({ result } = {}) {
         <a class="risk-cta" href="/">Find a commercial roofing specialist &rarr;</a>
       </div>
 
+      <div class="risk-card">
+        <h3>🌿 Japanese knotweed risk</h3>
+        <p>Japanese knotweed can damage foundations, drains, and paved surfaces as it spreads, and its presence must be legally disclosed when selling a property (the TA6 form). It's not illegal to have it, but it is illegal to let it spread into the wild — and most mortgage lenders will still lend once a PCA-accredited specialist has provided a treatment plan with an insurance-backed guarantee.</p>
+        <a class="risk-cta" href="/">Find a Japanese knotweed removal specialist &rarr;</a>
+      </div>
+
       <p class="risk-again"><a href="/tools/property-risk-checker/">Check another postcode &rarr;</a></p>
     </div>`;
   }
@@ -812,7 +818,7 @@ ${siteHeader({ eyebrow: `${SITE_NAME} Specialist Network`, title: 'Property Risk
 <main class="wrap">
   <div class="card risk-intro">
     <h1>Property Structural Risk Checker</h1>
-    <p>Enter a UK postcode for a free screening summary covering flood, subsidence, tree-related, and roofing risk factors — a useful starting point before booking a professional assessment.</p>
+    <p>Enter a UK postcode for a free screening summary covering flood, subsidence, tree-related, roofing, and Japanese knotweed risk factors — a useful starting point before booking a professional assessment.</p>
     <form method="GET" action="/tools/property-risk-checker/" class="risk-form">
       <input type="text" name="postcode" placeholder="e.g. N17 9DJ" value="${result?.postcode ? escapeHtml(result.postcode) : ''}" required maxlength="10" autocomplete="postal-code">
       <button type="submit" class="btn-primary">Check postcode</button>
