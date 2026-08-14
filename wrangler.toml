@@ -24,6 +24,13 @@ routes = [
   { pattern = "www.groundlayer.co.uk/*", zone_name = "groundlayer.co.uk" }
 ]
 
+[vars]
+# Overridden to "development" in .dev.vars for local `wrangler dev` (routes
+# above make wrangler dev simulate the groundlayer.co.uk hostname locally,
+# so hostname alone can't distinguish real prod traffic from local testing —
+# this is what the canonical-host redirect in index.js actually gates on).
+ENVIRONMENT = "production"
+
 [[d1_databases]]
 binding = "DB"
 database_name = "groundlayer-pseo"

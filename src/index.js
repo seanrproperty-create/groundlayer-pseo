@@ -46,6 +46,23 @@ export default {
     const path = url.pathname;
     const method = request.method;
 
+    // Canonical host/scheme enforcement: http:// and www. both currently
+    // serve full 200 duplicates of every page, held together only by a
+    // <link rel="canonical"> tag (Yell.com audit, 2026-08-12). A 301 here
+    // closes that off properly instead of relying on Google to respect the
+    // canonical tag.
+    // Gated on env.ENVIRONMENT, not just hostname: the routes below make
+    // `wrangler dev` simulate the groundlayer.co.uk hostname locally too,
+    // and the local dev server never serves TLS, so a hostname-only check
+    // would 301-loop every single local request forever. ENVIRONMENT is
+    // "production" only on the real deploy (.dev.vars overrides it to
+    // "development" for local `wrangler dev`).
+    if (env.ENVIRONMENT === 'production' && (url.protocol !== 'https:' || url.hostname === 'www.groundlayer.co.uk')) {
+      url.protocol = 'https:';
+      url.hostname = 'groundlayer.co.uk';
+      return Response.redirect(url.toString(), 301);
+    }
+
     if (path === '/local/dashboard' && method === 'GET') {
       return handleDashboard(request, env);
     }
