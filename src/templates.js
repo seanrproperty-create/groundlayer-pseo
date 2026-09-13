@@ -566,6 +566,22 @@ function renderLocalContextSection(niche, town) {
   return '';
 }
 
+// One Bridging Loans (Awin advertiser 128257) — structural repair work like
+// underpinning or basement tanking is often exactly what makes a property
+// unmortgageable until it's complete, which is the scenario short-term
+// bridging/refurbishment finance is built for. Scoped to the two niches
+// where that framing genuinely fits, not applied blanket across all niches.
+function renderFinanceCtaSection(niche) {
+  if (niche.slug !== 'subsidence-repair' && niche.slug !== 'basement-waterproofing') return '';
+  return `
+      <div class="card">
+        <h2>Paying for the work?</h2>
+        <p>Properties needing heavy structural repair — subsidence underpinning, basement tanking — are often considered unmortgageable by high-street lenders until the work is done. One Bridging Loans matches you with a specialist broker who arranges short-term finance for this kind of project, with the exit coming from a sale or a refinance once the property is habitable.</p>
+        <a href="https://tidd.ly/4r9XMzm" class="submit-btn" style="display:inline-block;text-decoration:none;text-align:center;" target="_blank" rel="sponsored noopener">Check your bridging finance options &rarr;</a>
+        <p style="font-family:'Segoe UI',sans-serif;font-size:11px;color:var(--muted);margin-top:10px;">We may receive a commission if you make an enquiry through this link. One Bridging Loans is an introducer, not a lender.</p>
+      </div>`;
+}
+
 // Internal cross-linking between related interior pages — see
 // NEAREST_TOWNS_BY_SLUG in constants.js. Before this, every one of the 200
 // niche x town pages only linked back up to the flat hub, so the site had no
@@ -661,6 +677,7 @@ ${renderBreadcrumb({ county: town.county, town: town.name, nicheLabel: niche.lab
         <p>Leave your details and a short description of the issue. Our coordination team reviews it and passes your enquiry on to a relevant local specialist covering the ${escapeHtml(town.name)} area. There's no live phone desk behind the number below — if you'd rather not wait, leave a message with your name, postcode, and a callback number and we'll get back to you.</p>
       </div>
       ${renderLocalContextSection(niche, town)}
+      ${renderFinanceCtaSection(niche)}
       ${renderFaqSection(niche.slug)}
       ${renderRelatedLinksSection(niche, town)}
     </section>
