@@ -457,6 +457,11 @@ function sisterSiteLinks() {
       <a href="https://propertyalert.uk" target="_blank" rel="noopener">PropertyAlert (off-market property deal alerts)</a>
       <a href="https://propertybrain.uk" target="_blank" rel="noopener">PropertyBrain (landlord cashflow calculators)</a>
       <a href="https://howmuchismyhomeworth.uk" target="_blank" rel="noopener">HowMuchIsMyHomeWorth (instant home valuation)</a>
+      <a href="https://bestgiftsfor.net" target="_blank" rel="noopener">BestGiftsFor (AI gift finder)</a>
+      <a href="https://syllabustldr.com" target="_blank" rel="noopener">SyllabusTLDR (syllabus deadline extractor)</a>
+      <a href="https://lawcheck.co.uk" target="_blank" rel="noopener">LawCheck (free UK legal calculators)</a>
+      <a href="https://legalroute.co.uk" target="_blank" rel="noopener">LegalRoute (find a UK solicitor)</a>
+      <a href="https://ukimmigrationadvice.co.uk" target="_blank" rel="noopener">UK Immigration Advice (visa quick check)</a>
     </nav>`;
 }
 
