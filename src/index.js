@@ -3,6 +3,7 @@ import { sendLeadEmail, sendCustomerConfirmationEmail, sendLoginLinkEmail } from
 import { checkAccess, requestLoginLink, verifyLoginToken, buildSessionCookie } from './access.js';
 import { checkPropertyRisk } from './risk-data.js';
 import { PAGE_MAP, INDEXNOW_KEY } from './constants.js';
+import { AI_INFO_HTML } from './ai-info.js';
 import {
   FAVICON_ICO_BASE64,
   FAVICON_SVG_BASE64,
@@ -136,6 +137,9 @@ export default {
     }
     if (path === '/privacy-policy' && method === 'GET') {
       return html(renderPrivacyPolicy());
+    }
+    if (path === '/ai-info' && method === 'GET') {
+      return html(AI_INFO_HTML);
     }
     if (path === '/about/' && method === 'GET') {
       return html(renderAboutPage());

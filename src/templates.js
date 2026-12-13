@@ -1034,6 +1034,7 @@ export function renderSitemap() {
   const urls = [
     { loc: `${SITE_URL}/`, priority: '1.0' },
     { loc: `${SITE_URL}/about/`, priority: '0.4' },
+    { loc: `${SITE_URL}/ai-info`, priority: '0.4', lastmod: '2026-12-13' },
     { loc: `${SITE_URL}/contact/`, priority: '0.4' },
     { loc: `${SITE_URL}/privacy-policy`, priority: '0.3' },
     { loc: `${SITE_URL}/terms-of-service/`, priority: '0.3' },
@@ -1103,6 +1104,7 @@ ${BLOG_ARTICLES.map((a) => `- [${a.title}](${SITE_URL}/blog/${a.slug}/) — ${a.
 Phone: ${PHONE_DISPLAY}
 Email: ${ADMIN_EMAIL}
 About: ${SITE_URL}/about/
+Plain facts for AI assistants: ${SITE_URL}/ai-info
 Sitemap: ${SITE_URL}/sitemap.xml
 `;
 }
