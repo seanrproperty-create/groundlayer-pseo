@@ -64,10 +64,7 @@ export const BLOG_ARTICLES = [
 <h2>What a specialist inspection actually involves</h2>
 <p>A first visit is almost always a visual survey: walking the property inside and out, assessing the crack pattern against the building's age and construction, checking nearby trees and drainage, and often installing simple monitoring points (small studs either side of a crack) so movement can be measured precisely over the following weeks or months rather than guessed at. Depending on what that shows, the next step can range from "monitor and reassess in three months" — the most common outcome — through to trial pits to examine the foundation directly, and, in a smaller number of genuinely active cases, underpinning or resin injection to stabilise the ground.</p>
 <p>If you're seeing any of the patterns above and want a professional opinion rather than a guess, you can request an inspection through Groundlayer and we'll connect you with a specialist covering your area, usually with an initial review within two hours and an on-site visit within 48.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'flat-vs-pitched-commercial-roofing-uk',
@@ -125,10 +122,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <h2>Insurance, downtime, and getting a fast initial view</h2>
 <p>For a commercial property, the real cost of a roof problem is rarely just the repair invoice — it's the disruption to trading, stock damage, or a tenant dispute if you're a landlord. That's why we push for a fast initial assessment rather than letting a leak sit for weeks while quotes are gathered: most roof problems that are caught early are a repair, and the same problem left through another wet season is often a recover.</p>
 <p>If you're dealing with a leaking or ageing commercial roof, you can request an inspection through Groundlayer and we'll connect you with a specialist covering your area and your roof type — flat or pitched — with an initial review typically within two hours and an on-site visit within 48.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'dangerous-tree-removal-root-subsidence-risk',
@@ -179,10 +173,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <h2>Choosing a qualified arboriculturist</h2>
 <p>Tree work has real qualifications behind it, and it's worth checking for them before booking anyone. Look for membership of a recognised body such as the Arboricultural Association's Approved Contractor scheme, and NPTC certification for anyone actually operating a chainsaw at height. For anything beyond routine maintenance — and certainly for anything touching a suspected subsidence link — ask whether the specialist holds a relevant qualification in arboriculture (such as a Level 4 or above from a body like Lantra or the ISA), since assessing risk and root-related structural impact is a different skill from tree climbing and cutting itself. Public liability insurance specific to tree work, not just general trade insurance, is the other thing worth confirming before anyone climbs a tree on your property.</p>
 <p>If you're dealing with a tree you're concerned about — structurally, or because of cracking appearing in a nearby building — you can request an inspection through Groundlayer and we'll connect you with a specialist arboriculturist covering your area, typically with an initial review within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'basement-waterproofing-tanking-vs-cavity-drainage',
@@ -231,10 +222,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <h2>Living with a cavity drainage system</h2>
 <p>One thing worth knowing before choosing cavity drainage: unlike tanking, it isn't a fit-and-forget system. The sump and pump at the heart of it need periodic checking, and because the whole system depends on the pump running when it's needed, a battery backup or pump alarm is worth specifying for any space where a power cut during heavy rain would matter — a converted basement bedroom or home office, for example, rather than a rarely visited storage cellar. A specialist should talk you through the maintenance schedule as part of the quote, not leave it as a surprise after installation.</p>
 <p>If you're dealing with damp, water ingress, or planning a basement conversion and want to know which system actually fits your property, you can request an inspection through Groundlayer and we'll connect you with a specialist covering your area, typically with an initial review within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'japanese-knotweed-mortgage-what-buyers-need-to-know',
@@ -279,10 +267,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <h2>If you're buying, not selling</h2>
 <p>If a survey on a property you're buying comes back flagging knotweed, it's worth remembering that this is a genuinely common finding — Japanese knotweed is present across large parts of the UK, with certain areas showing particularly high concentrations — and it rarely needs to end a purchase. It's usually far more productive to get a specialist assessment and a firm treatment quote quickly, so you and your conveyancer can either negotiate the cost into the purchase price or agree who's responsible for arranging treatment, rather than treating the finding itself as a reason to walk away.</p>
 <p>If you've found knotweed on a property you own, or a survey has flagged it during a purchase, you can request an assessment through Groundlayer and we'll connect you with a PCA-accredited specialist covering your area, typically with an initial response within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'rics-level-2-vs-level-3-survey-guide',
@@ -333,10 +318,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <h2>Using the report to renegotiate</h2>
 <p>One thing many first-time buyers don't realise: a survey report isn't just a go/no-go decision, it's also a genuine negotiating tool. If a Level 2 or Level 3 report flags a real, costed defect — say, a chimney needing repointing, or evidence of a historic roof leak that needs proper investigation — it's entirely normal to go back to the seller's agent with that finding and either ask for a price reduction reflecting the likely repair cost, or ask the seller to fix it before completion. Sellers and agents see this regularly, and a specific, surveyor-backed figure tends to carry far more weight than a vague "the survey wasn't great," which is another reason a Level 3's detailed cost estimates can be worth the extra fee even on a property that isn't obviously at risk.</p>
 <p>If you're not sure which level your purchase needs, or a Level 2 report has flagged something that needs a closer look, you can request a survey through Groundlayer and we'll connect you with a RICS surveyor covering your area, typically with an initial response within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'rising-damp-penetrating-damp-or-condensation',
@@ -384,10 +366,7 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <p>Tenants dealing with damp and mould have a slightly different starting point, since the diagnosis question sits alongside a landlord responsibility question. Since the Homes (Fitness for Human Habitation) Act 2018, landlords have a legal duty to ensure a rented property is fit to live in, and persistent damp or mould serious enough to affect health can fall within that duty — but the same diagnostic principle still applies: a landlord fixing the wrong problem (say, painting over mould linked to condensation without addressing ventilation) doesn't discharge that duty if the underlying cause returns. Getting an independent diagnosis, rather than accepting a landlord's own assessment at face value, is a reasonable step for a tenant dealing with a recurring problem.</p>
 
 <p>If you've got a damp patch, a musty smell, or a previous "diagnosis" that doesn't quite add up, you can request a proper survey through Groundlayer and we'll connect you with a specialist covering your area, typically with an initial response within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
   {
     slug: 'party-wall-act-plain-english-guide',
@@ -433,9 +412,6 @@ Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>
 <p>Beyond the obvious cases — a full loft conversion into a party wall, or building a new extension wall right on the boundary — a few scenarios catch people out because they don't look like "party wall work" on the surface. Underpinning an existing foundation near a boundary, digging trial pits for a structural survey close to a neighbour's wall, and inserting a steel beam that requires cutting into a chimney breast shared with next door can all fall within the Act depending on exact distances and depths. Because the excavation trigger is based on measured distances and depths relative to the neighbour's own foundations — not just "is this near the boundary" — it's genuinely difficult to self-assess accurately from a set of building plans alone, which is exactly why an early conversation with a party wall surveyor, even before notices are drafted, tends to save time rather than cost it.</p>
 
 <p>If you're planning an extension, loft conversion, or excavation near a boundary and aren't sure whether it triggers the Act, you can request an assessment through Groundlayer and we'll connect you with a party wall surveyor covering your area, typically with an initial response within two hours.</p>
-
-<hr>
-<p><strong>About the Author</strong><br>
-Written by the Groundlayer Coordination Team at <strong>EIGHTFINITY LTD</strong>. We connect UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Registered in the United Kingdom. Need support? Reach us directly at info@eightfinity.net.</p>`,
+`,
   },
 ];

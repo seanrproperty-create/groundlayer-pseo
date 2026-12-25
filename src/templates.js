@@ -595,6 +595,11 @@ function renderFinanceCtaSection(niche) {
 function renderRelatedLinksSection(niche, town) {
   const otherNiches = NICHES.filter((n) => n.slug !== niche.slug);
   const nearbyTowns = NEAREST_TOWNS_BY_SLUG.get(town.slug) || [];
+  // Pillar<->cluster link down to this niche's blog guide, if one exists.
+  // Previously the ~400 landing pages had zero contextual link to any of the
+  // 8 blog guides written specifically to support them (seo-audit skill,
+  // 2026-09-13) -- only a generic nav link to /blog/ existed anywhere.
+  const guide = BLOG_ARTICLES.find((a) => a.niche === niche.slug);
 
   // title attribute carries the full "<niche> in <town>" context per link
   // (each destination is unique) without lengthening the visible chip text —
@@ -610,6 +615,7 @@ function renderRelatedLinksSection(niche, town) {
   return `
       <div class="card">
         <h2>Related pages</h2>
+        ${guide ? `<p><a href="/blog/${guide.slug}/" title="${escapeHtml(guide.title)}">Read our guide: ${escapeHtml(guide.title)}</a></p>` : ''}
         <p>Other services we cover in ${escapeHtml(town.name)}:</p>
         <div class="niche-links">${otherNicheLinks}</div>
         <p>${escapeHtml(niche.label)} in nearby towns:</p>
@@ -617,9 +623,28 @@ function renderRelatedLinksSection(niche, town) {
       </div>`;
 }
 
+// Second-sentence rotation for landing-page meta descriptions. Previously a
+// single fixed sentence ("Rapid on-site engineering assessments, specialist
+// contractors, and transparent quotes.") was appended identically on all
+// ~400 niche x town pages -- a real duplicate-meta-description pattern
+// (seo-audit skill, 2026-09-13). Picking a variant deterministically from
+// niche+town keeps descriptions stable across repeat crawls/deploys while
+// actually varying page to page.
+const DESCRIPTION_VARIANTS = [
+  'Rapid on-site assessments, vetted specialist contractors, and transparent quotes.',
+  'Fast diagnostic visits, independently vetted contractors, and clear, itemised quotes.',
+  'Prompt on-site inspections, background-checked specialists, and no-obligation quotes.',
+  'Quick-turnaround assessments, trusted local contractors, and straightforward pricing.',
+];
+function pickDescriptionVariant(seedStr) {
+  let h = 0;
+  for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) >>> 0;
+  return DESCRIPTION_VARIANTS[h % DESCRIPTION_VARIANTS.length];
+}
+
 export function renderLandingPage({ niche, town }) {
   const pageTitle = `${niche.label} in ${town.name} | ${SITE_NAME} Structural`;
-  const description = `Get expert, high-ticket ${niche.short} services in ${town.name}. Rapid on-site engineering assessments, specialist contractors, and transparent quotes.`;
+  const description = `Find a vetted ${niche.short} specialist in ${town.name}. ${pickDescriptionVariant(niche.slug + town.slug)}`;
 
   const schema = {
     '@context': 'https://schema.org',
@@ -1035,6 +1060,7 @@ export function renderSitemap() {
     { loc: `${SITE_URL}/`, priority: '1.0' },
     { loc: `${SITE_URL}/about/`, priority: '0.4' },
     { loc: `${SITE_URL}/ai-info`, priority: '0.4', lastmod: '2026-12-13' },
+    { loc: `${SITE_URL}/author/sean-ramdin/`, priority: '0.3' },
     { loc: `${SITE_URL}/contact/`, priority: '0.4' },
     { loc: `${SITE_URL}/privacy-policy`, priority: '0.3' },
     { loc: `${SITE_URL}/terms-of-service/`, priority: '0.3' },
@@ -1181,6 +1207,42 @@ ${siteFooter()}`;
   return pageShell({ title: pageTitle, description, canonical: `${SITE_URL}/about/`, headExtra, children: body });
 }
 
+// Named-author bio page. Every blog post's Person schema (see AUTHOR_URL
+// above) links here -- added 2026-09-13 alongside the byline fix so the
+// link actually resolves to a real page rather than 404ing.
+export function renderAuthorPage() {
+  const pageTitle = `Sean Ramdin — Author | ${SITE_NAME}`;
+  const description = `About Sean Ramdin, founder of EIGHTFINITY LTD, who writes the specialist guides published on ${SITE_NAME}.`;
+  const pageUrl = `${SITE_URL}/author/sean-ramdin/`;
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: pageUrl,
+    mainEntity: {
+      '@type': 'Person',
+      name: AUTHOR_NAME,
+      url: pageUrl,
+      sameAs: AUTHOR_SAME_AS,
+      jobTitle: 'Founder',
+      worksFor: { '@type': 'Organization', name: 'EIGHTFINITY LTD' },
+    },
+  };
+  const headExtra = `<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+
+  const body = `
+${siteHeader({ eyebrow: `${SITE_NAME} Specialist Network`, title: 'About the Author' })}
+<main class="wrap">
+  <div class="card policy-body">
+    <h2>${AUTHOR_NAME}</h2>
+    <p>Sean Ramdin is the founder of <a href="https://eightfinity.net/" target="_blank" rel="noopener">EIGHTFINITY LTD</a>, which builds and operates a small portfolio of UK property and information platforms, including ${SITE_NAME}. He writes and edits the guides published on this site, drawing on the specialist enquiries the Groundlayer coordination team handles every day across subsidence repair, roofing, tree work, waterproofing, surveys, and related trades.</p>
+    <p>Connect: <a href="${escapeHtml(AUTHOR_SAME_AS[0])}" target="_blank" rel="noopener me">LinkedIn</a>. For anything specific to an article, or to request a specialist inspection, see <a href="/contact/">Contact</a>.</p>
+  </div>
+</main>
+${siteFooter()}`;
+
+  return pageShell({ title: pageTitle, description, canonical: pageUrl, headExtra, children: body });
+}
+
 export function renderContactPage() {
   const pageTitle = `Contact | ${SITE_NAME}`;
   const description = `Get in touch with ${SITE_NAME}.`;
@@ -1296,10 +1358,52 @@ ${siteFooter()}`;
   return pageShell({ title: pageTitle, description, canonical: `${SITE_URL}/blog/`, headExtra, children: body });
 }
 
+// Shared author identity for every blog post across the site. Previously
+// every post's schema.org author was the bare Organization ("EIGHTFINITY
+// LTD"), with no named individual, no Person schema, and no credentialed
+// byline anywhere -- flagged as a real AEO/E-E-A-T gap (seo-audit skill,
+// 2026-09-13; Claude in particular weights named-expert credentials for
+// citation). Sean confirmed: public byline uses his full name "Sean Ramdin"
+// (not a shortened form), founder framing only (no fabricated professional
+// credentials), linked to a real author bio page + his real LinkedIn.
+const AUTHOR_NAME = 'Sean Ramdin';
+const AUTHOR_URL = `${SITE_URL}/author/sean-ramdin/`;
+const AUTHOR_SAME_AS = ['https://www.linkedin.com/in/sean-ramdin-736880413/'];
+
+function renderAuthorBox() {
+  return `
+<hr>
+<p class="author-box"><strong>About the Author</strong><br>
+Written by <a href="${AUTHOR_URL}">${AUTHOR_NAME}</a>, founder of <strong>EIGHTFINITY LTD</strong>, which operates ${SITE_NAME} and connects UK property owners with vetted, independent structural and building specialists across subsidence repair, waterproofing, roofing, surveys, and more. Need support? Reach us directly at info@eightfinity.net.</p>`;
+}
+
+// Cluster<->pillar link back down from each blog guide to a handful of the
+// niche's landing pages -- previously zero blog posts linked to any of the
+// ~400 landing pages they were written to support (seo-audit skill,
+// 2026-09-13), only the generic nav link to "/". A curated handful (not all
+// 51 towns) keeps this a genuinely useful reader link, not a link-dump.
+const FEATURED_TOWN_SLUGS_FOR_BLOG = ['london', 'manchester', 'birmingham', 'leeds', 'bristol', 'glasgow'];
+
+function renderBlogToLandingLinks(niche) {
+  const towns = FEATURED_TOWN_SLUGS_FOR_BLOG
+    .map((slug) => TOWNS.find((t) => t.slug === slug))
+    .filter(Boolean);
+  const links = towns
+    .map((t) => `<a href="/${niche.slug}-${t.slug}/" title="${escapeHtml(niche.label)} in ${escapeHtml(t.name)}">${escapeHtml(t.name)}</a>`)
+    .join('');
+  return `
+      <div class="card">
+        <h2>Find a specialist near you</h2>
+        <p>${escapeHtml(niche.label)} coordination in:</p>
+        <div class="niche-links">${links}</div>
+      </div>`;
+}
+
 export function renderBlogArticle(article) {
   const pageTitle = `${article.title} | ${SITE_NAME}`;
   const pageUrl = `${SITE_URL}/blog/${article.slug}/`;
-  const hero = NICHES.find((n) => n.slug === article.niche)?.heroImage;
+  const niche = NICHES.find((n) => n.slug === article.niche);
+  const hero = niche?.heroImage;
 
   const postSchema = {
     '@context': 'https://schema.org',
@@ -1307,8 +1411,9 @@ export function renderBlogArticle(article) {
     headline: article.title,
     description: article.summary,
     datePublished: article.publishedAt,
+    dateModified: article.modifiedAt || article.publishedAt,
     url: pageUrl,
-    author: { '@type': 'Organization', name: 'EIGHTFINITY LTD' },
+    author: { '@type': 'Person', name: AUTHOR_NAME, url: AUTHOR_URL, sameAs: AUTHOR_SAME_AS },
     publisher: { '@type': 'Organization', name: 'EIGHTFINITY LTD' },
   };
   const breadcrumbSchema = {
@@ -1334,7 +1439,9 @@ ${siteHeader({ eyebrow: `${SITE_NAME} Specialist Network`, title: 'Blog', asH1: 
     <p class="article-meta">Published ${escapeHtml(article.publishedAt)}</p>
     <h1>${escapeHtml(article.title)}</h1>
     ${article.bodyHtml}
+    ${renderAuthorBox()}
   </div>
+  ${niche ? renderBlogToLandingLinks(niche) : ''}
 </main>
 ${siteFooter()}`;
 

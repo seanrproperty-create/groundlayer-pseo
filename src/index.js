@@ -1,4 +1,4 @@
-import { renderLandingPage, renderHubPage, renderDashboard, renderLoginPage, renderThankYouPage, renderSitemap, renderRobotsTxt, renderAdsTxt, renderLlmsTxt, renderPrivacyPolicy, renderAboutPage, renderContactPage, renderTermsPage, renderBlogHub, renderBlogArticle, getBlogArticleBySlug, renderPropertyRiskChecker, renderNotFoundPage } from './templates.js';
+import { renderLandingPage, renderHubPage, renderDashboard, renderLoginPage, renderThankYouPage, renderSitemap, renderRobotsTxt, renderAdsTxt, renderLlmsTxt, renderPrivacyPolicy, renderAboutPage, renderAuthorPage, renderContactPage, renderTermsPage, renderBlogHub, renderBlogArticle, getBlogArticleBySlug, renderPropertyRiskChecker, renderNotFoundPage } from './templates.js';
 import { sendLeadEmail, sendCustomerConfirmationEmail, sendLoginLinkEmail } from './email.js';
 import { checkAccess, requestLoginLink, verifyLoginToken, buildSessionCookie } from './access.js';
 import { checkPropertyRisk } from './risk-data.js';
@@ -43,6 +43,18 @@ const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8MB
 
 export default {
   async fetch(request, env, ctx) {
+    // Every route below is keyed on method === 'GET', so a HEAD request (used
+    // by some crawlers/uptime checks as a cheap pre-check) 404'd on every
+    // real page, including /sitemap.xml itself (seo-audit skill, 2026-09-13).
+    // Re-dispatch as GET and strip the body rather than reworking every route
+    // check -- correct per HTTP semantics (a HEAD response must carry the
+    // same status/headers as GET, just no body).
+    if (request.method === 'HEAD') {
+      const getRequest = new Request(request.url, { method: 'GET', headers: request.headers });
+      const getResponse = await this.fetch(getRequest, env, ctx);
+      return new Response(null, { status: getResponse.status, statusText: getResponse.statusText, headers: getResponse.headers });
+    }
+
     const url = new URL(request.url);
     const path = url.pathname;
     const method = request.method;
@@ -143,6 +155,9 @@ export default {
     }
     if (path === '/about/' && method === 'GET') {
       return html(renderAboutPage());
+    }
+    if (path === '/author/sean-ramdin/' && method === 'GET') {
+      return html(renderAuthorPage());
     }
     if (path === '/contact/' && method === 'GET') {
       return html(renderContactPage());
