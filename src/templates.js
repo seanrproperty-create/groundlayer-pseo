@@ -642,8 +642,17 @@ function pickDescriptionVariant(seedStr) {
   return DESCRIPTION_VARIANTS[h % DESCRIPTION_VARIANTS.length];
 }
 
+// 2026-12-25: hand-written titles for town pages near page one that had impressions
+// but no clicks (Search Console, 90 days). Keyed on "<niche slug>/<town slug>".
+const TITLE_OVERRIDES = {
+  'party-wall-surveyors/norwich': 'Party Wall Surveyor Norwich: No-Obligation Quotes',
+  'party-wall-surveyors/liverpool': 'Party Wall Surveyor Liverpool: No-Obligation Quotes',
+  'party-wall-surveyors/plymouth': 'Party Wall Surveyor Plymouth: No-Obligation Quotes',
+  'tree-surgeon/stoke-on-trent': 'Tree Surgeon Stoke-on-Trent: No-Obligation Quotes',
+};
+
 export function renderLandingPage({ niche, town }) {
-  const pageTitle = `${niche.label} in ${town.name} | ${SITE_NAME} Structural`;
+  const pageTitle = TITLE_OVERRIDES[`${niche.slug}/${town.slug}`] || `${niche.label} in ${town.name} | ${SITE_NAME} Structural`;
   const description = `Find a vetted ${niche.short} specialist in ${town.name}. ${pickDescriptionVariant(niche.slug + town.slug)}`;
 
   const schema = {
